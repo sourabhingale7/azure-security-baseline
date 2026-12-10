@@ -28,7 +28,7 @@ flowchart LR
 | Workload protection | Defender plans for VMs, Storage, Key Vault, ARM, Containers, Defender CSPM | Threat detection and vulnerability assessment |
 | Alerting | Security contact with notifications to the mailbox and subscription owners | High-severity alerts reach a person |
 | Posture | Microsoft Cloud Security Benchmark initiative assigned to the subscription | Continuous compliance score in Defender for Cloud |
-| Secrets | Key Vault with Azure RBAC, purge protection, 90-day soft delete, firewall deny by default, audit logs | Prevents secret loss and unauthorised access |
+| Secrets | Key Vault with Azure RBAC, purge protection, 90-day soft delete, public network access disabled, audit logs | Prevents secret loss and unauthorised access |
 | Least privilege | The deploying identity gets only *Key Vault Secrets Officer* on the vault | No broad data-plane access |
 
 Detection rules to run on this workspace are in [sentinel-detections](https://github.com/sourabhingale7/sentinel-detections).

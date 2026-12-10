@@ -50,6 +50,10 @@ resource "azurerm_monitor_diagnostic_setting" "activity_log" {
 # Microsoft Defender for Cloud
 # ---------------------------------------------------------------------------
 resource "azurerm_security_center_subscription_pricing" "plans" {
+  #checkov:skip=CKV_AZURE_275:Agentless container scanning is a paid add-on; enable it per environment.
+  #checkov:skip=CKV_AZURE_276:Agentless VM scanning is a paid add-on of Defender for Servers Plan 2; enable it per environment.
+  #checkov:skip=CKV_AZURE_277:File Integrity Monitoring needs Defender for Servers Plan 2; enable it per environment.
+  #checkov:skip=CKV_AZURE_278:Defender for DNS is part of Defender for Servers Plan 2 for new subscriptions.
   for_each      = var.defender_plans
   tier          = "Standard"
   resource_type = each.value

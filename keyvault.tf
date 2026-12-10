@@ -1,6 +1,6 @@
 ###############################################################################
 # Hardened Key Vault: Azure RBAC instead of access policies, purge protection,
-# public network access off unless specific IPs are allowed, audit logs to Sentinel.
+# public network access off, audit logs to Sentinel.
 ###############################################################################
 
 resource "random_string" "kv_suffix" {
@@ -10,6 +10,7 @@ resource "random_string" "kv_suffix" {
 }
 
 resource "azurerm_key_vault" "this" {
+  #checkov:skip=CKV2_AZURE_32:A private endpoint needs a VNet and private DNS zone from the hub network; add one when this vault is used by workloads.
   name                          = "kv-${var.name_prefix}-${random_string.kv_suffix.result}"
   location                      = azurerm_resource_group.security.location
   resource_group_name           = azurerm_resource_group.security.name
@@ -18,12 +19,11 @@ resource "azurerm_key_vault" "this" {
   enable_rbac_authorization     = true
   purge_protection_enabled      = true
   soft_delete_retention_days    = 90
-  public_network_access_enabled = length(var.allowed_ip_ranges) > 0
+  public_network_access_enabled = false
 
   network_acls {
     default_action = "Deny"
     bypass         = "AzureServices"
-    ip_rules       = var.allowed_ip_ranges
   }
 
   tags = var.tags

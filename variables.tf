@@ -41,16 +41,10 @@ variable "security_contact_email" {
   type        = string
 }
 
-variable "allowed_ip_ranges" {
-  description = "Public IP ranges allowed to reach the Key Vault (e.g. your office). Empty means private access only."
-  type        = list(string)
-  default     = []
-}
-
 variable "tags" {
   description = "Tags applied to every resource"
   type        = map(string)
-  default     = {
+  default = {
     ManagedBy  = "terraform"
     Repository = "azure-security-baseline"
   }
